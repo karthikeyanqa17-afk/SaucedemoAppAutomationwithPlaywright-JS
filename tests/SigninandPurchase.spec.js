@@ -193,9 +193,10 @@ test.setTimeout(100000);
     }
 
     // 2. Delivery / Shipping Address Details
- const countryDropdown = page.getByRole('combobox', { name: 'Country/Region' });
-    await expect.soft(countryDropdown).toBeVisible();
-    await countryDropdown.selectOption('IN');
+const countryDropdown = page.getByRole('combobox', { name: 'Country/Region' });
+await expect.soft(countryDropdown).toBeVisible();
+await countryDropdown.selectOption('IN');
+await expect(page.getByPlaceholder('PIN code')).toBeVisible({ timeout: 15000 });
     console.log('18. Selected Country: India (IN)');
 
     const firstName = page.getByPlaceholder('First name (optional)');
